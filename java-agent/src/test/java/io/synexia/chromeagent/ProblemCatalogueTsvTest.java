@@ -59,6 +59,7 @@ public final class ProblemCatalogueTsvTest {
               throw new AssertionError("relative catalogue path accepted"); }
         catch (IOException expected) { checks++; }
         check(!ProblemCatalogueTsv.load(writeGood(file)).isEmpty(), "recovery after invalid input");
+        checks += ProblemCatalogueReadContractTest.verify();
         System.out.println("ProblemCatalogueTsvTest PASS checks=" + checks);
     }
 

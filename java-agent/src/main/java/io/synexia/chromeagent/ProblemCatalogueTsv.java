@@ -1,6 +1,7 @@
 package io.synexia.chromeagent;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.net.URI;
 import java.nio.ByteBuffer;
 import java.nio.charset.CharacterCodingException;
@@ -27,7 +28,12 @@ public final class ProblemCatalogueTsv {
                 || Files.isSymbolicLink(path) || Files.size(path) > 2_097_152L) {
             throw new IOException("catalogue requires an existing approved absolute regular file <=2 MiB");
         }
-        byte[] bytes = Files.readAllBytes(path);
+        final byte[] bytes;
+        try (InputStream input = Files.newInputStream(path)) {
+            byte[] buffer = new byte[2_097_153];
+            int count = input.readNBytes(buffer, 0, buffer.length);
+            bytes = count == buffer.length ? buffer : Arrays.copyOf(buffer, count);
+        }
         if (bytes.length > 2_097_152) throw new IOException("catalogue capacity exceeded");
         final String document;
         try {
