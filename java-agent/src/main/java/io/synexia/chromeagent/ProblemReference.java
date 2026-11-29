@@ -43,6 +43,7 @@ public record ProblemReference(Source source, String id, String category, String
             if (!canonicalTags.add(tag)) {
                 throw new IllegalArgumentException("duplicate tag");
             }
+            if (canonicalTags.size() > 16) throw new IllegalArgumentException("too many tags");
         }
         tags = List.copyOf(canonicalTags);
         Objects.requireNonNull(uri, "uri");

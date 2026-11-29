@@ -110,6 +110,7 @@ public final class ProblemSearchContractTest {
         yes(overflow.search("pr000", null, null, 100).size() == 1, "specific exact token");
         checks += ProblemSearchRankingContractTest.verify();
         checks += ProblemSearchSnapshotContractTest.verify();
+        checks += ProblemReferenceTagContractTest.verify();
         System.out.println("ProblemSearchContractTest PASS checks=" + checks);
     }
 }
