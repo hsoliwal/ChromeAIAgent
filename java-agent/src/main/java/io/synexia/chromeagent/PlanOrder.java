@@ -28,6 +28,10 @@ public final class PlanOrder {
             if (byId.putIfAbsent(step.id(), step) != null) {
                 throw new IllegalArgumentException("duplicate step id: " + step.id());
             }
+            // Bound accepted steps too: the caller's list can grow after size admission.
+            if (byId.size() > MAX_STEPS) {
+                throw new IllegalArgumentException("too many steps");
+            }
         }
         Map<String, Integer> degree = new HashMap<>();
         Map<String, List<String>> following = new HashMap<>();

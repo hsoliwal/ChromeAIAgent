@@ -78,6 +78,7 @@ public final class AgentCoreContractTest {
         List<AgentStep> output = PlanOrder.order(List.of(a));
         try { output.add(a); throw new AssertionError("mutable plan result"); }
         catch (UnsupportedOperationException ok) { checks++; }
+        checks += PlanOrderCapacityContractTest.verify();
         System.out.println("AgentCoreContractTest PASS checks=" + checks);
     }
 }
