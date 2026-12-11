@@ -1,0 +1,44 @@
+{
+  "status": "PASS_EXACT_MAVEN4_RECEIPTS_AND_OBSERVED_LOCAL_CHROMEAIAAGENT_OUTCOMES",
+  "reviewedMavenSource": "c89611000792cdc6e8ea85b9ebe65c8590b45b8c",
+  "reviewedChromeOwnerMerge": "b9b9f0a9cbb28f64a05426bb161dfd1fb3d84d13",
+  "browser": "Chrome/158.0.8127.108",
+  "provider": "Stock Chrome Prompt API",
+  "modelFamily": "Gemini Nano",
+  "neonProviderModel": "unverified",
+  "mavenReceiptCustodySha256": "7a55ec1a122090d41d61508c0f8bd5c6e30a843b6a714ed8b78d6cbf648b8f5a",
+  "liveReplayReceiptSha256": "f7d0e7e5b654fb3f9e3a4768f6bb7bf7189ad6111ef765fa6d24537171a20394",
+  "retainedOriginalReplaySha256": "20f960ede312ec363e45a3ac3a78d57aa3c95db9ae5ba55b5d8e4019848b252a",
+  "originalLiveVerifierExit": 1,
+  "verifierLimitation": "The second verifier did not admit the grammatical statement observed a failure. This offline review checked actual captured response bytes against the selected Maven outcomes.",
+  "staticOriginalLogInstruction": "For a failed build, check the original Maven build log for details.",
+  "staticInstructionVisibleBeforeInference": true,
+  "authoritativeSidePanelStatus": "Untrusted advice. Maven\u2019s result is unchanged.",
+  "cases": {
+    "success": {
+      "mavenExit": 0,
+      "mavenLogSha256": "8ac117ecadd346ef50206855bef4df0653131cd66969afe8a43edad8ce4f4bf5",
+      "reviewReceiptSha256": "02e45b34d629bdadaa37d5852ed0d5945a32d7afd4126b1aa9f55768db9b8159",
+      "selectedBrowserOutcome": "success",
+      "modelText": "The Maven build completed successfully, and no specific diagnostic patterns were observed.",
+      "modelTextSha256": "8748b835bebdfb3f079fde0c64a08a6de09ac466d65f857280147e73422af480",
+      "elapsedMilliseconds": 15054,
+      "literalTextOnly": true,
+      "observedOutcomeCorrect": true,
+      "originalVerifierAcceptedModelWording": true
+    },
+    "failure": {
+      "mavenExit": 1,
+      "mavenLogSha256": "b19f51c548e52a18bda7b83113436e96e20ce8947cc51ee3bd06014232687ec6",
+      "reviewReceiptSha256": "88b4d221f4e8576493ac322c3cbe80ccd94db24caf1c53d62d6c23621e43692d",
+      "selectedBrowserOutcome": "failure",
+      "modelText": "The Maven build observed a failure, indicated by a \"test-failure\" pattern in the logs.",
+      "modelTextSha256": "7766f445d95efaca9197b24d9c9d3c8a1b0aaa392c7d93a1b79af5b2941f7fa4",
+      "elapsedMilliseconds": 668,
+      "literalTextOnly": true,
+      "observedOutcomeCorrect": true,
+      "originalVerifierAcceptedModelWording": false
+    }
+  },
+  "checkedAtUtc": "2026-12-11T10:17:49.757918+00:00"
+}
