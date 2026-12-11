@@ -124,6 +124,8 @@ test('aborts a pending availability check without ever creating a Chrome session
 test('uses the existing side-panel window and plain text, not the worker or credential/network APIs', async () => {
   const html = await readFile(new URL('../sidepanel.html', import.meta.url), 'utf8');
   const js = await readFile(new URL('../js/builtin-maven-advice.mjs', import.meta.url), 'utf8');
+  const details = html.match(/<details aria-label="Built-in Chrome Maven advice">[\s\S]*?<\/details>/)?.[0] ?? '';
+  assert.match(details, /<p>[^<]*For a failed build, check the original Maven build log for details\.<\/p>/);
   assert.match(html, /script type="module" src="js\/builtin-maven-advice\.mjs"/);
   assert.match(js, /output\.textContent = advisory/);
   assert.doesNotMatch(js, /innerHTML|fetch\(|chrome\.|eval\(|storage\.|localStorage|WebSocket|chrome\.runtime/);
