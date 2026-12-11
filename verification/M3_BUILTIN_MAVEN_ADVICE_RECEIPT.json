@@ -1,0 +1,66 @@
+{
+  "authority": {
+    "advice_rendered_as_literal_text": true,
+    "build_result_owned_by_maven": true,
+    "external_browser_network_proxy_denied_in_extension_replay": true,
+    "ineligible_receipt_refused": true
+  },
+  "baseline_model_projection_regression": {
+    "baseline_runtime_receipt_sha256": "62c780d9fbd0113718b99bd2bf8bb7f9c5ebd7d0d2bc89e7416a74d8cd76287a",
+    "correction": "The model receives the verified build outcome and matching diagnostic pattern names without counts.",
+    "observed": "Three matching test-failure log lines were reported as three failed tests."
+  },
+  "browser": "Chrome/158.0.8127.108",
+  "extension_runtime_receipt_sha256": "9472211a2f69fec405522f6a70dfb4ed1fd9a6dbf770f9a789ade51ca96c00de",
+  "extension_version": "2.3.3",
+  "genuine_local_broker": {
+    "asset": "nano_v3_gpu_component",
+    "asset_version": "2025.8.8.1141",
+    "backend": "GPU (highest quality)",
+    "broker_receipt_sha256": "e69cc35300374864cc68f3b27bab9f312a29e22992b7b375733c153cf6d3bb2a",
+    "independent_stock_reply_receipt_sha256": "1617b039f9269e67b269fb1b88677bb399c848f217be6b9752a0829fc61760af",
+    "model": "Gemini Nano",
+    "provider": "Chrome built-in Prompt API"
+  },
+  "independent_loopback_adapter_replay": {
+    "browser_receipt_sha256": "14199b95bdd1365331d2a27a5395f1570a290faaffcedb7627475afcb09cfb50",
+    "completed_both_real_outcomes": true,
+    "exact_adapter_receipt_sha256": "215925d1b3582d4a080d2e308e691a3c565c4db641247e7dcb2b69438d26a612",
+    "failure_milliseconds": 1379,
+    "same_adapter_sha256": "6b231f9061c5aa6682d8d71fa8a3cbeded5515bd7731469540e54e124891b337",
+    "success_milliseconds": 32970,
+    "synthetic_click_refused": true
+  },
+  "local_adapter_test_assertions": 7,
+  "observer_history": {
+    "branch_refs": 20,
+    "pull_request_heads": 17,
+    "reachable_git_commits": 106,
+    "receipt_sha256": "17500fefbf51b7da270f3da459957623e08f68482cac6515e967d09da85cbf89",
+    "relevant_prior_prompt_adapter_changes": 0
+  },
+  "parent": "8dcea66102e1ef34fd8563d38dfb14fa724f1396",
+  "real_maven_outcomes": [
+    {
+      "advice_sha256": "aa4d68940d241145b7701551a1b9c6d21b0e4760abfc66a61da3ba78d34151c0",
+      "maven_receipt_sha256": "f6d5cccebb1508940047d6bc1c1620c5a33cd13b5f1f44e36b7bbfe993ff5204",
+      "milliseconds": 14916,
+      "outcome": "success"
+    },
+    {
+      "advice_sha256": "8878f8b4bc066c19cf64f7a82ad40f7d1526adde893773d1fc91e73a0125d5df",
+      "maven_receipt_sha256": "c77b8a1d9952b2280d02d5a2fc4781caabd81d101f191da72c3ef62932951022",
+      "milliseconds": 857,
+      "outcome": "failure"
+    }
+  ],
+  "schema": "synexia.chromeaiagent-builtin-maven-advice-verification.v1",
+  "source_sha256": {
+    "background.js": "e99e3b2636e54ae3986672bc22566539b0b765fbe9f36692bd18c609b6d3b8d7",
+    "js/builtin-maven-advice.mjs": "6b231f9061c5aa6682d8d71fa8a3cbeded5515bd7731469540e54e124891b337",
+    "manifest.json": "f5f639a3a31fe99219fc9a4954c51232434c196a07bc2d2b9a7e7d1563bf445b",
+    "sidepanel.html": "edb92838e40400c8b62ce28974e188327ef66fff57002f74bc06dded26317774",
+    "tests/builtin-maven-advice.test.mjs": "91d8cd5ad084b4949279eafc1045597ceb009140ffaa76e1c3a914f6af0123a2"
+  },
+  "status": "PASS_ACTUAL_STOCK_CHROMEAIAAGENT_SIDE_PANEL"
+}
