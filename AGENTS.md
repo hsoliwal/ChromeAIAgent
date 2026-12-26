@@ -110,3 +110,9 @@ LDD is mandatory for new development, repair, atomization and patternization, in
 
 This invariant governs implementation and documentation; it does not supersede stricter safety, privacy, licensing, repository-specific constraints or required approval gates.
 <!-- END SYNEXIA-LDD-INVARIANT-1 -->
+
+
+<!-- M3-DCD-LDD-1:2026-12-26 -->
+## M3-DCD-LDD-1 global donor-first debugging invariant
+For all bugs/docs/proposals/enhancements/tests/refactors and all nested modules: first discover and reconcile pinned local/FOSS donors and recipes, compare licenses/contracts/oracles; REUSE > COMPOSE > BRIDGE > ADAPT > FORK > novel code for a typed gap only. M3/MOP, FAQDD, SYNEXIA-LDD, knowledge compiler, Maven-first, established-HTTP OpenAPI-first, deterministic CPU summarizers/Luhn/Sumy and bounded untrusted CpuLLM residuals. Drill down Project>Module>Package>Class>Method>caller/callee/imports; create typed WHAT/HOW/WHY/IN/OUT/EFFECTS/COST/EXAMPLES stubs and safe correlation-bound structured boundary/debug logs; compare successful and failing traces, locate first contract divergence. No secret/user data, unsound log assertions or bypassed gates. Bottom-up independent diff/compile/test/runtime/licensing/privacy qualification; NOT_RUN != PASS. Continuously refine reusable recipes, record source hashes, preserve existing stricter local/nested AGENTS.md; deposit permitted work and receipts to GitHub and Google Drive without archives. Canonical: https://github.com/hsoliwal/com.synexia/blob/develop/docs/invariants/M3-DCD-LDD-1-2026-12-26.md . Policy text is not evidence of execution.
+<!-- /M3-DCD-LDD-1:2026-12-26 -->
