@@ -185,6 +185,12 @@ ChromeAI Agent is a powerful Chrome extension that brings multiple AI assistants
 
 ### Method 2: Developer Mode (Current)
 
+To try this fork, clone `https://github.com/hsoliwal/ChromeAIAgent.git` and follow steps 2 and 3 below. Step 1 downloads the upstream version.
+
+**How do I check the extension locally?** Run `node tests/run-tests.js` from the repository root for the token utility smoke tests. The tests use Node's built-in modules and run without a browser. To try the extension itself, load the unpacked folder in Chrome.
+
+**Do I need to run a server?** Loading the unpacked extension does not require `npm start` or `npm run dev`. Those scripts both reference `automation-server.js`, which is absent from this revision.
+
 1. **Download the Extension**
    ```bash
    git clone https://github.com/guberm/ChromeAIAgent.git
