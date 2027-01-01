@@ -5,17 +5,17 @@
 <!-- MOP-LOCAL-CHROME-LLM-2026-12-20-1 -->
 <!-- MOP-EASE-RECORD-2026-12-20-1 -->
 
-Everything else in this file is detail. The work itself is one loop:
+Everything else in this file is detail. **LDD (SYNEXIA-LDD-PROGRESSIVE-SCAFFOLDING-1):** Start from a chat prompt or TODO as a candidate, not an approved contract. Seal the public contract and scope, scaffold top-down (repository → project → module → package → file → class → method; inventory imports and caller/callee edges), and log each down/up review handoff and bounded observed behavior. Atomize and patternize only when behavior, effects and public interfaces are preserved. Fold code and docs upward after independent diff, lint, compile, tests and runtime checks; missing evidence stays NOT_RUN. Keep raw logs and exact source pins; MOP/M3 and CPULLM summaries are navigation only. No stub, summary, unchecked dependency or model output can approve promotion. This applies to repository, nested project and agent guidance without overriding stricter rules. The work itself is one loop:
 
 1. **Pick one unit:** a file, package, module, project or recipe, at a pinned revision. One LLM
    pass works on one unit and never edits a file outside it.
 2. **Pack it:** the unit's bytes and hashes, its parent's public contract, the rules that apply,
    the gates, and earlier evidence for the same input.
 3. **Run one pass:** an existing recipe first, the local Chrome model next, a larger model only for
-   what is left. A model answer is only a candidate; the gates decide. New code and refactoring: a
-   recipe scaffolds stubs that log every call and state WHAT the method does, HOW, WHY, IN, OUT,
-   EFFECTS, COST and EXAMPLES; a driver runs them; each body is synthesized from that description
-   and its logged examples, one method per pass, and enters the source only through a recipe.
+   what is left. A model answer is only a candidate; the gates decide. New code/refactoring/bugs:
+   recipe-scaffold missing call-logging stubs or test-only debug probes: WHAT, HOW, WHY, IN, OUT,
+   EFFECTS, COST and EXAMPLES. Driver runs them; reproduce red, drill down to first divergence;
+   fill/fix one method or file from logs through a recipe. Unresolved stubs HOLD, never fake success.
 4. **Gate it:** a gate that did not run, for any reason (not configured, skipped, no runner), has
    the result NOT_RUN: never FAIL, never PASS. Other results are PASS or FAIL. Run diff, lint,
    compile, tests, runtime, in that order, never failing fast (Maven `-fae`).
@@ -109,6 +109,9 @@ LDD is mandatory for new development, repair, atomization and patternization, in
 7. **Delivery:** keep scoped, additive changes and preserve existing instruction files and contracts. No force-push, rebase or squash of protected append-only development history. Reconcile with the canonical owner before publishing reusable recipes/tools; product repositories receive qualified outputs, not unverified donor code. If shared tools or gates are unavailable, record the limitation and keep work unqualified.
 
 This invariant governs implementation and documentation; it does not supersede stricter safety, privacy, licensing, repository-specific constraints or required approval gates.
+
+<!-- SYNEXIA-LDD-DEBUG-CONSOLIDATION-20261225 -->
+**Consolidation-first debug and repair (2026-12-25; SYNEXIA-LDD-1).** Applies to every project and module, including bugs, docs, requirements, proposals, tests and process changes. Before new work, reconcile the local source, history, tests, recipes and catalogues; reuse/configure/bridge the qualified owner first. Fork or build only for a documented gap with compatibility and license checks. Scaffold only missing behavior; a reached stub stays unimplemented and blocks the affected callers and ancestor scopes, not unrelated passing scopes. Use the project's existing tracing/test facilities to capture a bounded, redacted, source-pinned observation at the first failing boundary. A log localizes the problem; an independent red/green test verifies the fix. Preserve local gates and contracts, replan if source or relevant dependency edges drift, and remove debug-only instrumentation before admission. Prefer an existing small Maven goal where applicable. Use deterministic M3/MOP CPU extraction/summarization first; use bounded CpuLLM only for typed residue. Deposit only permitted evidence; a policy update does not establish execution or release qualification.
 **LDD debugging and regression loop (2026-12-25).** Apply the same FLLDCIM/MOP/M3 traversal to bugs, enhancements, documentation, proposals, SDK glue and the development tools themselves. Begin with a pinned reproducible observation or a typed unresolved requirement. Record the expected outcome, actual outcome and failure fingerprint. Use the existing logger, debugger, test harness or build-log owner to place bounded, redacted diagnostic probes at the project, module, file, method and relevant atom boundaries. Follow actual callers, callees and dependencies and refine the smallest scope that distinguishes the same failure from success. Keep working behavior intact; stubs are only for missing behavior or isolated test doubles, and a reached unfinished stub fails explicitly. Retain the original failure and trace, compare the recipe-emitted candidate against the same stimulus and acceptance oracle, then re-run affected behavior, caller closure and parent gates bottom-up. Use existing MOP/M3 deterministic tools and extractive or hierarchical CPULLM summaries before sending typed residuals to a model. Debug text, assertions and summaries are observations, not independent verification. Preserve append-only receipts and counterexamples, record unobserved paths and unrun gates, and deposit authorized evidence in canonical Synexia, GitHub and Drive. Every nested agent instruction inherits this rule; repository-local stricter rules still apply.
 
 **FAQ-Driven Development (M3-FAQDD).** Carry each work question as a stable, source-bound FAQ requirement with its answer or explicit unknown, observable acceptance and counterexamples, owning scope, dependencies, current test and evidence references. Reconcile the FAQ and documentation with execution facts from the same LDD traversal. Independent acceptance evidence is required at every affected boundary.
@@ -120,3 +123,17 @@ This invariant governs implementation and documentation; it does not supersede s
 ## M3-DCD-LDD-1 global donor-first debugging invariant
 For all bugs/docs/proposals/enhancements/tests/refactors and all nested modules: first discover and reconcile pinned local/FOSS donors and recipes, compare licenses/contracts/oracles; REUSE > COMPOSE > BRIDGE > ADAPT > FORK > novel code for a typed gap only. M3/MOP, FAQDD, SYNEXIA-LDD, knowledge compiler, Maven-first, established-HTTP OpenAPI-first, deterministic CPU summarizers/Luhn/Sumy and bounded untrusted CpuLLM residuals. Drill down Project>Module>Package>Class>Method>caller/callee/imports; create typed WHAT/HOW/WHY/IN/OUT/EFFECTS/COST/EXAMPLES stubs and safe correlation-bound structured boundary/debug logs; compare successful and failing traces, locate first contract divergence. No secret/user data, unsound log assertions or bypassed gates. Bottom-up independent diff/compile/test/runtime/licensing/privacy qualification; NOT_RUN != PASS. Continuously refine reusable recipes, record source hashes, preserve existing stricter local/nested AGENTS.md; deposit permitted work and receipts to GitHub and Google Drive without archives. Canonical: https://github.com/hsoliwal/com.synexia/blob/develop/docs/invariants/M3-DCD-LDD-1-2026-12-26.md . Policy text is not evidence of execution.
 <!-- /M3-DCD-LDD-1:2026-12-26 -->
+
+<!-- SYNEXIA-LDD-2026-12-24:BEGIN -->
+## Mandatory LDD — Log-Driven Scaffolding Development
+
+Applies to every task, repository, project and agent, including a natural-language chat prompt or TODO. Reconcile existing work and pin the contract, source, task and applicable rules first. LDD extends the existing M3/MOP stub-log-fill invariant (SYNEXIA-MOP-STUB-LOG-FILL-1); it does not replace existing laws.
+
+- **Drill down:** repository → project → module → package → file → class → function/method → resolved imports, symbols and caller/callee contracts. Scaffold progressively and add structured entry/exit/error/effect evidence and documentation at each level, without changing existing signatures or behavior. Atomize and patternize through tested recipes. A new unimplemented stub must fail explicitly; never return fabricated success.
+- **Drill up:** verify the leaf and its real callers/callees, then reconcile file → package → module → project → repository and cross-repository consumers. Update documentation and traceable summaries at every boundary. Never widen or promote over failed, missing, stale or untested required evidence.
+- Each method packet is self-sufficient: identity, WHAT/HOW/WHY/IN/OUT/EFFECTS/COST/EXAMPLES, contract, resolved dependencies, caller assumptions, behavioral evidence, gate requirements and unknowns; one bounded unit per pass. Reuse MOP/M3 CPU-first tools (BLLSE, CAESAR, lexical/AST signals, regex and CPULLM/Luhn summarizers); local model for typed residue only.
+- Logs are observations, not proof. Preserve original evidence and source hashes; use digests/redaction, bounded capture and test-only scaffolding; never ship instrumentation or stubs in product postimages. Model outputs remain candidates; promote through tested recipe fixed point and independent diff → lint → compile → tests → runtime gates, with NOT_RUN distinct from PASS and FAIL.
+- Retain append-only source-pinned receipts, counterexamples and reviewed improvements to the process. Preserve repository-specific rules, licensing, ownership, single-writer leases, NRD and product/convergence boundaries. No history rewrite. Policy presence does not certify execution.
+
+Canonical owner: Synexia, SYNEXIA-MOP-STUB-LOG-FILL-1, LDD extension dated 2026-12-24. This portable rule is binding even when private canonical files are inaccessible.
+<!-- SYNEXIA-LDD-2026-12-24:END -->
