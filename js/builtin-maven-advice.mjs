@@ -56,16 +56,42 @@ export async function readReceipt(file) {
 }
 
 async function untilCancelled(promise, signal) {
-  signal.throwIfAborted();
   let onAbort;
   const aborted = new Promise((_, reject) => {
     onAbort = () => reject(signal.reason);
-    signal.addEventListener('abort', onAbort, { once: true });
+    if (signal.aborted) {
+      onAbort();
+    } else {
+      signal.addEventListener('abort', onAbort, { once: true });
+    }
   });
   try {
-    return await Promise.race([promise, aborted]);
+    // The provider may abort synchronously. Observe its result even when cancellation wins.
+    return await Promise.race([aborted, promise]);
   } finally {
     signal.removeEventListener('abort', onAbort);
+  }
+}
+
+/** Transfer session ownership only while the caller is still waiting. */
+async function waitForSession(api, signal) {
+  let openedSession;
+  let released = false;
+  const opening = Promise.resolve(api.create({ ...languages, signal })).then((session) => {
+    // Cancellation may win even when the provider ignores the signal until later.
+    if (released) {
+      session.destroy();
+      return undefined;
+    }
+    openedSession = session;
+    return session;
+  });
+  try {
+    return await untilCancelled(opening, signal);
+  } catch (error) {
+    released = true;
+    openedSession?.destroy();
+    throw error;
   }
 }
 
@@ -82,7 +108,7 @@ export async function suggest(api, file, signal) {
     throw new AdviceUnavailable('Chrome’s built-in model is not ready. This feature does not start a model download.');
   }
 
-  const session = await api.create({ ...languages, signal });
+  const session = await waitForSession(api, signal);
   try {
     signal.throwIfAborted();
     const observedDiagnosticPatterns = patterns.filter(
@@ -97,7 +123,7 @@ export async function suggest(api, file, signal) {
       'Do not infer other failures, dependencies, source text, or commands.',
       JSON.stringify({ observedMavenOutcome: facts.buildOutcome, observedDiagnosticPatterns }),
     ].join('\n');
-    const suggestion = await session.prompt(prompt, { signal });
+    const suggestion = await untilCancelled(session.prompt(prompt, { signal }), signal);
     signal.throwIfAborted();
     if (typeof suggestion !== 'string' || !suggestion.trim() || suggestion.length > adviceLimit) {
       throw new AdviceUnavailable('Chrome did not return a bounded advisory response.');

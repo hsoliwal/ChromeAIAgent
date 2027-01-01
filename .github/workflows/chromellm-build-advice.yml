@@ -3,6 +3,11 @@
 # Replace 13ee0db2c9299dbf57e420efcc84a61e6de9ca44 with the reviewed 40-character ChromeLLM commit.
 name: Build with optional Chrome AI
 on:
+  pull_request:
+    paths:
+      - 'js/builtin-maven-advice.mjs'
+      - 'tests/builtin-maven-advice.test.mjs'
+      - '.github/workflows/chromellm-build-advice.yml'
   workflow_dispatch:
     inputs:
       build-command:
@@ -27,7 +32,29 @@ on:
 permissions:
   contents: read
 jobs:
+  maven-advice-fixtures:
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check exact source and test syntax
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          node --check js/builtin-maven-advice.mjs
+          node --check tests/builtin-maven-advice.test.mjs
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+      - name: Run deterministic Maven advice contract fixtures
+        run: node --unhandled-rejections=strict --test tests/builtin-maven-advice.test.mjs
   build:
+    if: ${{ github.event_name == 'workflow_dispatch' }}
     uses: hsoliwal/ChromeLLM/.github/workflows/build-with-ai.yml@13ee0db2c9299dbf57e420efcc84a61e6de9ca44
     with:
       build-command: ${{ inputs.build-command }}

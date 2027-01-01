@@ -121,6 +121,120 @@ test('aborts a pending availability check without ever creating a Chrome session
   await assert.rejects(promise, { name: 'AbortError' });
 });
 
+async function outcomeBeforeProviderCompletes(result) {
+  let alarm;
+  try {
+    return await Promise.race([
+      result,
+      new Promise((resolve) => { alarm = setTimeout(() => resolve('pending'), 50); }),
+    ]);
+  } finally {
+    clearTimeout(alarm);
+  }
+}
+
+function controlled() {
+  let resolve;
+  let reject;
+  const pending = new Promise((accept, decline) => { resolve = accept; reject = decline; });
+  return { pending, resolve, reject };
+}
+
+test('settles canceled creation and eventually destroys the late provider session exactly once', async () => {
+  const started = controlled();
+  const creation = controlled();
+  const controller = new AbortController();
+  let destroys = 0;
+  let prompts = 0;
+  const session = {
+    prompt() { prompts++; return 'late'; },
+    destroy() { destroys++; },
+  };
+  const api = {
+    availability: async () => 'available',
+    create() { started.resolve(); return creation.pending; },
+  };
+  const result = suggest(api, file(fixture()), controller.signal).then(
+    () => 'published', (error) => error.name);
+  await started.pending;
+  controller.abort();
+  const outcome = await outcomeBeforeProviderCompletes(result);
+  const destroysBeforeCreation = destroys;
+  creation.resolve(session);
+  await creation.pending;
+  await result;
+  assert.equal(outcome, 'AbortError');
+  assert.equal(destroysBeforeCreation, 0);
+  assert.equal(destroys, 1);
+  assert.equal(prompts, 0);
+});
+
+test('settles canceled prompting and destroys the owned session before the provider finishes', async () => {
+  const entered = controlled();
+  const prompting = controlled();
+  const controller = new AbortController();
+  let destroys = 0;
+  const api = {
+    availability: async () => 'available',
+    create: async () => ({
+      prompt() { entered.resolve(); return prompting.pending; },
+      destroy() { destroys++; },
+    }),
+  };
+  const result = suggest(api, file(fixture()), controller.signal).then(
+    () => 'published', (error) => error.name);
+  await entered.pending;
+  controller.abort();
+  const outcome = await outcomeBeforeProviderCompletes(result);
+  const destroysBeforePrompt = destroys;
+  prompting.resolve('late advice');
+  await result;
+  assert.equal(outcome, 'AbortError');
+  assert.equal(destroysBeforePrompt, 1);
+  assert.equal(destroys, 1);
+});
+
+test('consumes a late provider rejection while keeping the original abort outcome', async () => {
+  const entered = controlled();
+  const prompting = controlled();
+  const controller = new AbortController();
+  let destroys = 0;
+  const api = {
+    availability: async () => 'available',
+    create: async () => ({
+      prompt() { entered.resolve(); return prompting.pending; },
+      destroy() { destroys++; },
+    }),
+  };
+  const result = suggest(api, file(fixture()), controller.signal).then(
+    () => 'published', (error) => error.name);
+  await entered.pending;
+  controller.abort();
+  const outcome = await outcomeBeforeProviderCompletes(result);
+  prompting.reject(new Error('provider closed after cancel'));
+  await result;
+  assert.equal(outcome, 'AbortError');
+  assert.equal(destroys, 1);
+});
+
+test('keeps synchronous cancellation when the provider also rejects', async () => {
+  const controller = new AbortController();
+  let destroys = 0;
+  const api = {
+    availability: async () => 'available',
+    create: async () => ({
+      prompt() {
+        controller.abort();
+        return Promise.reject(new Error('provider saw cancellation'));
+      },
+      destroy() { destroys++; },
+    }),
+  };
+
+  await assert.rejects(() => suggest(api, file(fixture()), controller.signal), { name: 'AbortError' });
+  assert.equal(destroys, 1);
+});
+
 test('uses the existing side-panel window and plain text, not the worker or credential/network APIs', async () => {
   const html = await readFile(new URL('../sidepanel.html', import.meta.url), 'utf8');
   const js = await readFile(new URL('../js/builtin-maven-advice.mjs', import.meta.url), 'utf8');
